@@ -1,7 +1,5 @@
-// lib/screen/addform.dart
-
 import 'package:flutter/material.dart';
-import '../models/foodmenu.dart';
+import '../models/clothingmenu.dart';
 
 class AddForm extends StatefulWidget {
   const AddForm({super.key});
@@ -14,21 +12,21 @@ class _AddFormState extends State<AddForm> {
   final _formKey = GlobalKey<FormState>();
 
   String _name = '';
-  String _component = '';
+  String _detail = '';
   int _price = 0;
-  FoodType _foodType = FoodType.tom;
-  Foodpic _foodpic = Foodpic.menu1; // ค่าเริ่มต้น
+  ClothingType _clothingType = ClothingType.dress;
+  ClothingPic _clothingPic = ClothingPic.item1; // ค่าเริ่มต้น
 
   void _save() {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
 
-      emp.add(FoodMenu(
+      emp.add(ClothingMenu(
         name: _name,
-        type: _foodType,
-        component: _component,
+        type: _clothingType,
+        detail: _detail,
         price: _price,
-        foodpic: _foodpic,
+        clothingPic: _clothingPic,
       ));
 
       Navigator.pop(context);
@@ -39,7 +37,7 @@ class _AddFormState extends State<AddForm> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("เพิ่มข้อมูล"),
+        title: const Text("เพิ่มสินค้าเสื้อผ้า"),
         backgroundColor: const Color.fromARGB(255, 241, 129, 243),
         centerTitle: true,
       ),
@@ -51,20 +49,20 @@ class _AddFormState extends State<AddForm> {
             physics: const BouncingScrollPhysics(),
             child: Column(
               children: [
-                // ✅ ชื่ออาหาร
+                // ✅ ชื่อสินค้า
                 TextFormField(
-                  decoration: const InputDecoration(labelText: "ชื่ออาหาร"),
-                  maxLength: 20,
+                  decoration: const InputDecoration(labelText: "ชื่อสินค้า"),
+                  maxLength: 30,
                   onSaved: (value) => _name = value!,
                   validator: (value) =>
-                      value == null || value.isEmpty ? "กรอกชื่ออาหาร" : null,
+                      value == null || value.isEmpty ? "กรอกชื่อสินค้า" : null,
                 ),
 
-                // ✅ ส่วนประกอบ
+                // ✅ รายละเอียดสินค้า
                 TextFormField(
-                  decoration: const InputDecoration(labelText: "ส่วนประกอบ"),
+                  decoration: const InputDecoration(labelText: "รายละเอียด"),
                   maxLength: 100,
-                  onSaved: (value) => _component = value!,
+                  onSaved: (value) => _detail = value!,
                 ),
 
                 // ✅ ราคา
@@ -78,11 +76,11 @@ class _AddFormState extends State<AddForm> {
 
                 const SizedBox(height: 16),
 
-                // ✅ Dropdown ประเภทอาหาร
-                DropdownButtonFormField<FoodType>(
-                  value: _foodType,
-                  decoration: const InputDecoration(labelText: "ชนิดอาหาร"),
-                  items: FoodType.values.map((type) {
+                // ✅ Dropdown ประเภทเสื้อผ้า
+                DropdownButtonFormField<ClothingType>(
+                  value: _clothingType,
+                  decoration: const InputDecoration(labelText: "ประเภทเสื้อผ้า"),
+                  items: ClothingType.values.map((type) {
                     return DropdownMenuItem(
                       value: type,
                       child: Text(getThaiLabel(type)),
@@ -90,28 +88,28 @@ class _AddFormState extends State<AddForm> {
                   }).toList(),
                   onChanged: (value) {
                     setState(() {
-                      _foodType = value!;
+                      _clothingType = value!;
                     });
                   },
                 ),
 
                 const SizedBox(height: 16),
 
-                // ✅ Dropdown เลือกรูปอาหาร (ชื่อก่อน → รูปตามหลัง)
-                DropdownButtonFormField<Foodpic>(
-                  value: _foodpic,
-                  decoration: const InputDecoration(labelText: "เลือกรูปอาหาร"),
-                  items: Foodpic.values.map((pic) {
+                // ✅ Dropdown เลือกรูปสินค้า
+                DropdownButtonFormField<ClothingPic>(
+                  value: _clothingPic,
+                  decoration: const InputDecoration(labelText: "เลือกรูปสินค้า"),
+                  items: ClothingPic.values.map((pic) {
                     return DropdownMenuItem(
                       value: pic,
                       child: Row(
                         children: [
-                          Text(pic.namefood),         // ข้อความก่อน
-                          const SizedBox(width: 10),  // เว้นระยะ
-                          Image.asset(                // รูปภาพตามหลัง
+                          Text(pic.name), // ชื่อสินค้า
+                          const SizedBox(width: 10),
+                          Image.asset(
                             pic.image,
-                            width: 30,
-                            height: 30,
+                            width: 40,
+                            height: 40,
                           ),
                         ],
                       ),
@@ -119,7 +117,7 @@ class _AddFormState extends State<AddForm> {
                   }).toList(),
                   onChanged: (value) {
                     setState(() {
-                      _foodpic = value!;
+                      _clothingPic = value!;
                     });
                   },
                 ),
@@ -133,7 +131,7 @@ class _AddFormState extends State<AddForm> {
                     backgroundColor: const Color.fromARGB(255, 216, 142, 245),
                     foregroundColor: Colors.white,
                   ),
-                  child: const Text("บันทึกข้อมูล"),
+                  child: const Text("บันทึกสินค้า"),
                 ),
               ],
             ),

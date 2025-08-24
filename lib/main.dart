@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobilelab1cet114/screen/item.dart';  // ✅ ใช้แค่ Item
+import 'package:mobilelab1cet114/screen/item.dart';  // ✅ ใช้ Item ของเสื้อผ้า
 
 void main() {
   runApp(const MyApp()); 
@@ -12,11 +12,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,  // ซ่อนแถบ debug
-      title: "CET App ID:114",
+      title: "CET App ID:114 - Clothing Store", // ปรับชื่อแอป
       theme: ThemeData(
-        primarySwatch: Colors.blue,  // ธีมหลักโทนฟ้า
+        primarySwatch: Colors.purple,  // ✅ ธีมหลักโทนม่วง-แฟชั่น
       ),
-      home: const Item(),   // ✅ หน้าแรกเป็น Item()
+      home: const Item(),   // ✅ หน้าแรกเป็น Item() ของเสื้อผ้า
     );
   }
 }
